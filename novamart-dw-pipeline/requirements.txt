@@ -1,0 +1,8 @@
+# Pinned core dependencies (verified compatible with Python 3.11+)
+Faker==40.69.0
+pandas==2.2.3
+mysql-connector-python==26.10.0
+python-dotenv==1.2.4
+
+# Optional: reproducible DDL-to-PNG diagram generation
+matplotlib==3.10.1
