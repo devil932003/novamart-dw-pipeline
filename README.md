@@ -149,7 +149,7 @@ novamart-dw-pipeline/
 
 ### Step 1: Clone & Create Virtual Environment
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/devil932003/novamart-dw-pipeline.git
 cd novamart-dw-pipeline
 python -m venv .venv
 .venv\Scripts\Activate.ps1
