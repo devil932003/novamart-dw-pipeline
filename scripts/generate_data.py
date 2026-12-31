@@ -4,7 +4,7 @@ Generates deterministic retail data adhering to NovaMart assignment specs:
   - Categories:   8   (recommended 6-10)
   - Stores:       12  (recommended 10-15; North, South, East, West; Flagship, Express, Online)
   - Products:     75  (recommended 50-100; unit price $5.00 - $1,200.00)
-  - Customers:    250 base + ~3% duplicate rows (~257 total; recommended 200-300)
+  - Customers:    250 base + ~3% duplicate rows (258 total; recommended 200-300)
   - Orders:       750 (recommended 500-1,000; spanning 18 months: 2024-07-01 to 2025-12-31)
   - Order_Items:  1-5 per order (~2,250 total; recommended 1,500-3,000; qty 1-10)
 

@@ -315,7 +315,7 @@ def _connect_orthogonal(
     if fk_label:
         ax.text(
             lx,
-            ly + 0.12,
+            ly + 0.24,
             fk_label,
             fontsize=6.8,
             color="#334155",
