@@ -21,21 +21,14 @@ NovaMart runs daily physical-store and online transactions in a transactional da
 
 - **Python 3.11+** (Object-Oriented Programming, `abc`, `logging`, `dataclasses`)
 - **MySQL 8.0+ & MySQL Workbench** (DDL, CTEs, Window Functions, EER & Star Schema modeling)
-- **Libraries:** `mysql-connector-python`, `pandas`, `Faker`, `python-dotenv`, `matplotlib` (for reproducible DDL-derived diagrams)
+- **Libraries:** `mysql-connector-python`, `pandas`, `Faker`, `python-dotenv`
 - **Version Control:** Git & GitHub (protected `main`, `develop` integration, feature branches, PR workflow)
 
 ---
 
 ## 3. Architecture Overview
 
-```text
-novamart_oltp (3NF)  -->  Python OOP ETL Pipeline (src/)  -->  novamart_dw (Star Schema)  -->  SQL Analytics
-   Categories                 DateDimensionETL                      Dim_Date                    MoM Revenue Growth
-   Stores                     StoreETL                              Dim_Store                   Top Regional Performers
-   Products                   ProductETL (denormalized)             Dim_Product                 Customer Segmentation
-   Customers (messy)          CustomerETL (clean + dedupe + SCD2)   Dim_Customer (SCD2)         Weekend vs Weekday
-   Orders + Order_Items       SalesETL (clean + SK map + revenue)   Fact_Sales
-```
+[docs/architecture_overview.png]
 
 ---
 
@@ -58,7 +51,7 @@ Defined in `sql/01_oltp_schema.sql` with 6 normalized tables supporting both **I
 
 ![NovaMart OLTP EER Diagram](docs/oltp_eer_diagram.png)
 
-*(Diagram generated reproducibly from `sql/01_oltp_schema.sql` using `scripts/generate_diagrams.py` via Python/matplotlib.)*
+*(Exported from MySQL Workbench by reverse-engineering `novamart_oltp`.)*
 
 ---
 
@@ -83,7 +76,7 @@ Tracking changes to customer `city` (location/address) and `loyalty_tier` with `
 
 ![NovaMart OLAP Star Schema Diagram](docs/dw_star_schema.png)
 
-*(Diagram generated reproducibly from `sql/02_dw_schema.sql` using `scripts/generate_diagrams.py` via Python/matplotlib.)*
+*(Exported from MySQL Workbench by reverse-engineering `novamart_dw`.)*
 
 ---
 
@@ -187,11 +180,6 @@ Open `sql/03_analytics_queries.sql` in **MySQL Workbench** and execute all queri
 mysql -u root -p novamart_dw < sql/03_analytics_queries.sql
 ```
 
-### Step 7: Regenerate Diagrams (Optional)
-```powershell
-python scripts/generate_diagrams.py
-```
-
 ---
 
 ## 10. Git & GitHub Workflow
@@ -213,5 +201,4 @@ git push -u origin feature/er-modeling
 
 ## 11. Known Limitations
 
-- The assignment's MySQL Workbench EER/Star Schema export requirement is fulfilled in headless environments via a reproducible DDL-parsing script (`scripts/generate_diagrams.py` using `matplotlib`). You can also reverse-engineer `sql/01_oltp_schema.sql` and `sql/02_dw_schema.sql` inside MySQL Workbench if a native Workbench `.mwb` export is required by your instructor.
 - This repository does not include a live MySQL execution log (`logs/novamart_etl.log`) until you execute `src/main.py` against your local MySQL 8.0+ server.
