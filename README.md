@@ -28,7 +28,7 @@ NovaMart runs daily physical-store and online transactions in a transactional da
 
 ## 3. Architecture Overview
 
-[docs/architecture_overview.png]
+![NovaMart Data Pipeline Architecture](docs/architecture_overview.png)
 
 ---
 
