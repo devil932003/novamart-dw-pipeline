@@ -118,7 +118,6 @@ novamart-dw-pipeline/
 │   └── dw_star_schema.png
 ├── scripts/
 │   ├── generate_data.py
-│   └── generate_diagrams.py
 ├── sql/
 │   ├── 01_oltp_schema.sql
 │   ├── 02_dw_schema.sql
