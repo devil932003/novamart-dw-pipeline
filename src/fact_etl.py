@@ -185,8 +185,6 @@ class SalesETL(BaseETL):
                 unknown_member_refs += 1
 
             order_channel = str(row.get("order_channel") or "In-Store").strip().title()
-            if order_channel == "In-Store":
-                order_channel = "In-Store"
 
             transformed.append(
                 (
